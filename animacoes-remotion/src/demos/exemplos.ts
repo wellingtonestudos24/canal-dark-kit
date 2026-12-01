@@ -1,0 +1,162 @@
+// Exemplos para ver cada modelo no Studio (pasta "Exemplos"), sincronizados por palavra
+// com uma narração de teste. O pipeline não usa estes dados.
+
+export const EXEMPLOS = {
+  FluxoEntreAtores: {
+    duracao: 10,
+    narracao: 'O governo cobra imposto da fábrica, e a fábrica repassa o custo para os clientes, que pagam mais caro no fim.',
+    titulo: {texto: 'Quem paga a conta', quando: 'governo'},
+    atores: [
+      {id: 'gov', tipo: 'governo', rotulo: 'Governo', posicao: 'fundo', quando: 'governo'},
+      {id: 'fab', tipo: 'fabrica', rotulo: 'Fábrica', posicao: 'esquerda', quando: 'fábrica'},
+      {id: 'cli', tipo: 'pessoas', rotulo: 'Clientes', posicao: 'direita', quando: 'clientes'},
+    ],
+    eventos: [
+      {tipo: 'seta', de: 'fab', para: 'gov', rotulo: 'Imposto', cor: 'vermelho', quando: 'imposto'},
+      {tipo: 'seta', de: 'cli', para: 'fab', rotulo: 'Preço maior', cor: 'ambar', quando: 'repassa'},
+      {tipo: 'moedas', de: 'cli', para: 'fab', quando: 'pagam'},
+      {tipo: 'selo', ator: 'cli', texto: 'Paga no fim', cor: 'vermelho', lado: 'baixo', quando: 'fim'},
+    ],
+  },
+  CaixasDoBalanco: {
+    duracao: 10,
+    narracao: 'No balanço, o dinheiro saiu do caixa e virou estoque, mas parte dele simplesmente sumiu.',
+    titulo: {texto: 'Para onde foi o dinheiro', quando: 'balanço'},
+    caixas: [
+      {id: 'caixa', rotulo: 'Caixa', cor: 'verde', quando: 'balanço'},
+      {id: 'estoque', rotulo: 'Estoque', cor: 'azul', quando: 'balanço+0.3'},
+      {id: 'perdas', rotulo: 'Perdas', cor: 'vermelho', quando: 'balanço+0.6'},
+    ],
+    cubos: [
+      {rotulo: 'R$ 50', em: 'caixa', quando: 'dinheiro', movimentos: [{para: 'estoque', quando: 'virou'}]},
+      {rotulo: 'R$ 50', em: 'caixa', quando: 'dinheiro', movimentos: [{para: 'perdas', quando: 'parte'}, {para: 'sumir', quando: 'sumiu'}]},
+    ],
+    fantasmas: [],
+  },
+  Citacao: {
+    duracao: 8,
+    narracao: 'Nas palavras do próprio presidente: nós não sabíamos de nada.',
+    texto: 'Nós não sabíamos de nada.',
+    destaque: 'de nada.',
+    autor: 'Presidente da empresa',
+    cargo: 'entrevista coletiva, 2023',
+    quando: 0.2,
+    selo: {texto: 'Dois dias depois', quando: 'presidente'},
+  },
+  Composta: {
+    duracao: 9,
+    narracao: 'O banco paga a fábrica. Depois, no balanço, essa conta aparece como dívida.',
+    partes: [
+      {
+        modelo: 'FluxoEntreAtores',
+        quando: 0,
+        props: {
+          atores: [
+            {id: 'b', tipo: 'banco', rotulo: 'Banco', posicao: 'esquerda', quando: 'banco'},
+            {id: 'f', tipo: 'fabrica', rotulo: 'Fábrica', posicao: 'direita', quando: 'fábrica'},
+          ],
+          eventos: [{tipo: 'moedas', de: 'b', para: 'f', quando: 'paga'}],
+        },
+      },
+      {
+        modelo: 'CaixasDoBalanco',
+        quando: 'depois',
+        props: {
+          caixas: [
+            {id: 'forn', rotulo: 'Fornecedores', cor: 'azul'},
+            {id: 'div', rotulo: 'Dívida', cor: 'vermelho'},
+          ],
+          cubos: [{em: 'centro', quando: 'conta', movimentos: [{para: 'div', quando: 'dívida'}]}],
+        },
+      },
+    ],
+  },
+  NumeroGrande: {
+    duracao: 7,
+    narracao: 'Quando pediu recuperação judicial, a companhia devia cerca de sete bilhões de reais, mais que o dobro do que faturava.',
+    titulo: {texto: 'O tamanho do buraco', quando: 'recuperação'},
+    valor: 7,
+    prefixo: 'R$',
+    sufixo: 'bilhões',
+    legenda: 'dívida declarada no pedido de recuperação',
+    comparacao: {texto: 'mais que o dobro do faturamento', quando: 'dobro'},
+    cor: 'vermelho',
+    simbolo: 'aviao',
+    quando: 'devia',
+  },
+  GraficoLinha: {
+    duracao: 10,
+    narracao: 'A dívida subiu ano após ano. Com a abertura do mercado, a concorrência chegou, e a conta disparou de vez.',
+    titulo: {texto: 'A dívida ano a ano', sub: 'valores ilustrativos', quando: 'dívida'},
+    pontos: [
+      {x: '1990', y: 0.8},
+      {x: '1991', y: 1.1},
+      {x: '1992', y: 1.3},
+      {x: '1993', y: 1.6},
+      {x: '1994', y: 1.9},
+      {x: '1995', y: 2.4},
+      {x: '1996', y: 2.9},
+      {x: '1997', y: 3.4},
+      {x: '1998', y: 4.6},
+      {x: '1999', y: 5.8},
+    ],
+    prefixo: 'R$ ',
+    sufixo: ' bi',
+    casas: 1,
+    eventos: [{x: '1992', texto: 'Abertura do mercado', quando: 'abertura'}],
+    destaque: {de: '1997', ate: '1999', texto: 'disparou', cor: 'vermelho'},
+    quando: 'subiu',
+    ate: 'vez',
+  },
+  GraficoBarras: {
+    duracao: 8,
+    narracao: 'Compare a frota: a companhia tinha oitenta aviões, a segunda colocada quarenta, e a terceira só vinte.',
+    titulo: {texto: 'Frota em número de aviões', quando: 'frota'},
+    barras: [
+      {rotulo: 'Companhia A', valor: 80, quando: 'oitenta'},
+      {rotulo: 'Companhia B', valor: 40, cor: 'teal', quando: 'quarenta'},
+      {rotulo: 'Companhia C', valor: 20, cor: 'cinza', quando: 'vinte'},
+    ],
+    sufixo: ' aviões',
+  },
+  LinhaDoTempo: {
+    duracao: 12,
+    narracao: 'Fundada em 1927, a empresa cresceu nos anos sessenta, virou símbolo nos oitenta, entrou em crise nos noventa e quebrou em 2006.',
+    titulo: {texto: 'Oito décadas', quando: 'fundada'},
+    eventos: [
+      {data: '1927', titulo: 'Fundação', texto: 'começa com um único hidroavião', quando: '1927'},
+      {data: '1965', titulo: 'Expansão', texto: 'assume rotas internacionais', quando: 'sessenta'},
+      {data: '1985', titulo: 'Símbolo nacional', quando: 'oitenta'},
+      {data: '1995', titulo: 'Crise', cor: 'vermelho', quando: 'noventa'},
+      {data: '2006', titulo: 'Quebra', cor: 'vermelho', quando: '2006'},
+    ],
+  },
+  Lista: {
+    duracao: 9,
+    narracao: 'Ficam três lições: dívida em dólar com receita em real é perigo; governo não é plano de negócios; e marca forte não paga boleto.',
+    titulo: {texto: 'Três lições', quando: 'lições'},
+    itens: [
+      {texto: 'Dívida em dólar, receita em real', sub: 'o câmbio decide por você', quando: 'dívida'},
+      {texto: 'Governo não é plano de negócios', quando: 'governo'},
+      {texto: 'Marca forte não paga boleto', quando: 'marca'},
+    ],
+  },
+  Abertura: {
+    duracao: 6,
+    narracao: 'Ela já foi a maior companhia aérea da América Latina. E mesmo assim, quebrou.',
+    titulo: 'Como a maior aérea do país quebrou',
+    sub: 'a história contada pelo balanço',
+    data: '1927 – 2006',
+    simbolo: 'aviao',
+    quando: 0.2,
+    titulo_quando: 'maior',
+  },
+  Encerramento: {
+    duracao: 7,
+    narracao: 'No próximo vídeo: a empresa que vendia sonhos em forma de prédio, e deixou milhares de famílias sem casa.',
+    frase: 'histórias de empresas contadas pelo balanço',
+    proximo: {titulo: 'Encol: os prédios que nunca ficaram prontos', sub: 'a maior quebra da construção civil'},
+    quando: 0.1,
+    proximo_quando: 'próximo',
+  },
+} as const;

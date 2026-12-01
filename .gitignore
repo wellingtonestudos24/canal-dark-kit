@@ -1,0 +1,21 @@
+# segredos — nunca subir
+.env
+client_secret.json
+token.json
+
+# ambiente e cache
+.venv/
+__pycache__/
+*.pyc
+
+# vídeos, áudios e imagens gerados (os roteiros vão para o GitHub)
+projetos/*/*
+!projetos/*/roteiro.json
+!projetos/*/roteiro.md
+
+.DS_Store
+Thumbs.db
+
+# animações (Remotion)
+animacoes-remotion/node_modules/
+animacoes-remotion/.bundles/

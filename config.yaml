@@ -1,0 +1,47 @@
+canal:
+  # Troque tudo abaixo pelo SEU canal (ou edite pela tela de Configurações do Estúdio)
+  nome: Meu Canal
+  nicho: 'escreva aqui o nicho do canal (por exemplo: histórias de empresas, mistérios, curiosidades)'
+  idioma: pt-BR
+  publico: 'escreva aqui quem é o público do canal'
+  tom: 'descreva o tom da narração (por exemplo: documentário, didático, envolvente; separa fato
+    de opinião)
+
+    '
+roteiro:
+  provedor: anthropic
+  modelo: claude-sonnet-5-5
+  duracao_minutos: 8
+  palavras_por_minuto: 150
+voz:
+  provedor: elevenlabs
+  voice_id: ""   # cole aqui o ID da sua voz na ElevenLabs
+  modelo: eleven_multilingual_v2
+  estabilidade: 0.45
+  similaridade: 0.8
+  estilo: 0.3
+  pausa_entre_cenas: 0.35
+imagens:
+  provedor: pixabay
+  modelo_openai: gpt-image-1
+  qualidade_openai: medium
+  estilo: 'cinematic business documentary photography, moody low-key lighting, muted
+    colors with deep reds and teals, subtle film grain, realistic, no people faces,
+    no logos, no readable text, no watermark
+
+    '
+video:
+  largura: 1920
+  altura: 1080
+  fps: 30
+  musica: ''
+  volume_musica: 0.1
+  tratamento: "documentario"     # documentario | noir | nenhum (deixa fotos de banco com a mesma cara)
+  legendas: true
+  fonte_legenda: Arial
+  tamanho_legenda: 64
+  tamanho_legenda_short: 86
+youtube:
+  categoria_id: '24'
+  conteudo_sintetico: true
+  fuso: America/Sao_Paulo
